@@ -1,0 +1,124 @@
+spring:
+  application:
+    name: campusflow
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/campusflow}
+    username: ${DB_USERNAME:campusflow}
+    password: ${DB_PASSWORD:campusflow}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:20}
+      pool-name: campusflow
+  flyway:
+    locations: classpath:db/migration
+    validate-on-migrate: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 16MB
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-stacktrace: never
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+  health:
+    redis:
+      enabled: ${CF_REDIS_ENABLED:false}
+    mail:
+      enabled: false
+  tracing:
+    sampling:
+      probability: ${OTEL_SAMPLING_PROBABILITY:0.1}
+    export:
+      enabled: ${CF_TRACING_EXPORT:false}
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:http://localhost:4318/v1/traces}
+  otlp:
+    metrics:
+      export:
+        enabled: false
+
+logging:
+  structured:
+    format:
+      console: ${LOG_FORMAT:}
+  level:
+    com.campusflow: INFO
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  default-produces-media-type: application/json
+
+campusflow:
+  security:
+    jwt-secret: ${CF_JWT_SECRET:dev-only-jwt-secret-change-me-0123456789abcdef}
+    access-token-ttl: ${CF_ACCESS_TOKEN_TTL:15m}
+    refresh-token-ttl: ${CF_REFRESH_TOKEN_TTL:7d}
+    data-encryption-key: ${CF_DATA_ENCRYPTION_KEY:ZGV2LW9ubHktZGF0YS1rZXktMzItYnl0ZXMtbG9uZyE=}
+    max-failed-logins: 5
+    lockout-duration: 15m
+    issuer: campusflow
+    secure-cookies: ${CF_SECURE_COOKIES:false}
+  demo:
+    enabled: ${CF_DEMO_MODE:true}
+    seed-on-startup: ${CF_DEMO_SEED:true}
+  storage:
+    type: ${CF_STORAGE_TYPE:local}
+    local-dir: ${CF_STORAGE_DIR:./data/uploads}
+    s3-endpoint: ${S3_ENDPOINT:}
+    s3-region: ${S3_REGION:ap-south-1}
+    s3-bucket: ${S3_BUCKET:campusflow}
+    s3-access-key: ${S3_ACCESS_KEY:}
+    s3-secret-key: ${S3_SECRET_KEY:}
+    url-signing-secret: ${CF_URL_SIGNING_SECRET:dev-only-url-signing-secret}
+    max-upload-bytes: 15728640
+  payments:
+    provider: ${CF_PAYMENT_PROVIDER:sandbox}
+    order-expiry: ${CF_PAYMENT_ORDER_EXPIRY:5m}
+    razorpay-key-id: ${RAZORPAY_KEY_ID:}
+    razorpay-key-secret: ${RAZORPAY_KEY_SECRET:}
+    razorpay-webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+    sandbox-webhook-secret: ${CF_SANDBOX_WEBHOOK_SECRET:dev-only-sandbox-webhook-secret}
+    upi-vpa: ${CF_UPI_VPA:campusflow.sandbox@upi}
+    upi-payee-name: ${CF_UPI_PAYEE_NAME:CampusFlow Sandbox}
+  redis:
+    enabled: ${CF_REDIS_ENABLED:false}
+  cors:
+    allowed-origins: ${CF_CORS_ORIGINS:http://localhost:3000}
+  mail:
+    from: ${CF_MAIL_FROM:no-reply@campusflow.local}
+    enabled: ${CF_MAIL_ENABLED:false}

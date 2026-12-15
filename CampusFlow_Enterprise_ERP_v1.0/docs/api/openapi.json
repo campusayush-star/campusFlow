@@ -1,0 +1,9067 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "CampusFlow API",
+  "description": "Multi-tenant education ERP API. Every endpoint except /api/v1/auth/login, /api/v1/public/** and payment webhooks needs a bearer access token from /api/v1/auth/login. Permissions and data scope (ALL, CAMPUS, DEPARTMENT, ASSIGNED, OWN, CHILDREN) are enforced on the server for every call; tenant isolation is enforced again in PostgreSQL by row-level security. Errors use RFC 9457 problem details.",
+  "version": "1.0.0"
+ },
+ "servers": [
+  {
+   "url": "http://localhost:8080",
+   "description": "Generated server url"
+  }
+ ],
+ "security": [
+  {
+   "bearer": []
+  }
+ ],
+ "paths": {
+  "/api/v1/students/{id}": {
+   "get": {
+    "tags": [
+     "student-controller"
+    ],
+    "operationId": "get",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "student-controller"
+    ],
+    "operationId": "update",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/UpdateInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/integrations/{id}": {
+   "put": {
+    "tags": [
+     "integration-controller"
+    ],
+    "operationId": "configure",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConfigInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v1/institution": {
+   "get": {
+    "tags": [
+     "institution-controller"
+    ],
+    "operationId": "profile",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "institution-controller"
+    ],
+    "operationId": "update_1",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProfileUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/exams/papers/{paperId}/marks": {
+   "get": {
+    "tags": [
+     "exam-controller"
+    ],
+    "operationId": "sheet",
+    "parameters": [
+     {
+      "name": "paperId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "sectionId",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "exam-controller"
+    ],
+    "operationId": "save",
+    "parameters": [
+     {
+      "name": "paperId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MarksBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/dashboard/layout": {
+   "put": {
+    "tags": [
+     "dashboard-controller"
+    ],
+    "operationId": "layout",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v1/communication/preferences/{channel}": {
+   "put": {
+    "tags": [
+     "communication-controller"
+    ],
+    "operationId": "preference",
+    "parameters": [
+     {
+      "name": "channel",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/communication/channels/{id}": {
+   "put": {
+    "tags": [
+     "communication-controller"
+    ],
+    "operationId": "updateChannel",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {}
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/automation/workflows/{id}": {
+   "put": {
+    "tags": [
+     "automation-controller"
+    ],
+    "operationId": "update_2",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WorkflowInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/automation/templates/{id}": {
+   "put": {
+    "tags": [
+     "automation-controller"
+    ],
+    "operationId": "updateTemplate",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/access/roles/{roleId}/permissions/{permission}": {
+   "put": {
+    "tags": [
+     "access-control-controller"
+    ],
+    "operationId": "set",
+    "parameters": [
+     {
+      "name": "roleId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "permission",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ScopeChange"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/students": {
+   "get": {
+    "tags": [
+     "student-controller"
+    ],
+    "operationId": "list",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sectionId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "classGroupId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "hosteller",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      }
+     },
+     {
+      "name": "transport",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 0
+      }
+     },
+     {
+      "name": "size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 25
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PageResultMapStringObject"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "student-controller"
+    ],
+    "operationId": "admit",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AdmissionInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/students/{id}/photo": {
+   "post": {
+    "tags": [
+     "student-controller"
+    ],
+    "operationId": "photo",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "x",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32"
+      }
+     },
+     {
+      "name": "y",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32"
+      }
+     },
+     {
+      "name": "w",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32"
+      }
+     },
+     {
+      "name": "h",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32"
+      }
+     },
+     {
+      "name": "consent",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "file": {
+          "type": "string",
+          "format": "binary"
+         }
+        },
+        "required": [
+         "file"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/students/{id}/lifecycle": {
+   "post": {
+    "tags": [
+     "student-controller"
+    ],
+    "operationId": "lifecycle",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/students/{id}/documents": {
+   "post": {
+    "tags": [
+     "student-controller"
+    ],
+    "operationId": "document",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "docType",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "file": {
+          "type": "string",
+          "format": "binary"
+         }
+        },
+        "required": [
+         "file"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/platform/institutions": {
+   "get": {
+    "tags": [
+     "institution-controller"
+    ],
+    "operationId": "institutions",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "institution-controller"
+    ],
+    "operationId": "onboard",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Onboarding"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/platform/institutions/{id}/status": {
+   "post": {
+    "tags": [
+     "institution-controller"
+    ],
+    "operationId": "status",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/platform/institutions/{id}/plan": {
+   "post": {
+    "tags": [
+     "institution-controller"
+    ],
+    "operationId": "plan",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payroll/runs": {
+   "get": {
+    "tags": [
+     "payroll-controller"
+    ],
+    "operationId": "runs",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "payroll-controller"
+    ],
+    "operationId": "create",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "integer",
+         "format": "int32"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payroll/runs/{id}/submit": {
+   "post": {
+    "tags": [
+     "payroll-controller"
+    ],
+    "operationId": "submit",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payroll/runs/{id}/return": {
+   "post": {
+    "tags": [
+     "payroll-controller"
+    ],
+    "operationId": "returnRun",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payroll/runs/{id}/lock": {
+   "post": {
+    "tags": [
+     "payroll-controller"
+    ],
+    "operationId": "lock",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payroll/runs/{id}/cancel": {
+   "post": {
+    "tags": [
+     "payroll-controller"
+    ],
+    "operationId": "cancel",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payroll/runs/{id}/calculate": {
+   "post": {
+    "tags": [
+     "payroll-controller"
+    ],
+    "operationId": "calculate",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payroll/runs/{id}/approve": {
+   "post": {
+    "tags": [
+     "payroll-controller"
+    ],
+    "operationId": "approve",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payroll/reimbursements": {
+   "get": {
+    "tags": [
+     "payroll-controller"
+    ],
+    "operationId": "claims",
+    "parameters": [
+     {
+      "name": "mine",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": true
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "payroll-controller"
+    ],
+    "operationId": "claim",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payroll/reimbursements/{id}/decision": {
+   "post": {
+    "tags": [
+     "payroll-controller"
+    ],
+    "operationId": "decide",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payments/webhooks/{provider}": {
+   "post": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "webhook",
+    "parameters": [
+     {
+      "name": "provider",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "X-Razorpay-Signature",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "X-CampusFlow-Signature",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "X-Razorpay-Event-Id",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "string"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payments/orders": {
+   "post": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "createOrder",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OrderRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payments/orders/{id}/verify": {
+   "post": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "verify",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payments/orders/{id}/sandbox-simulate": {
+   "post": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "simulate",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payments/counter": {
+   "post": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "counter",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/operations/vehicles/{id}/logs": {
+   "post": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "vehicleLog",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VehicleLogReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/operations/transport-allocations": {
+   "get": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "transportAllocations",
+    "parameters": [
+     {
+      "name": "routeId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "allocateTransport",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TransportReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/operations/routes/{id}/stops": {
+   "post": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "stop",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StopReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/operations/maintenance": {
+   "post": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "maintenance",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MaintenanceReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/operations/maintenance/{id}/status": {
+   "post": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "maintenanceStatus",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StatusReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v1/operations/library/issues": {
+   "get": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "issues",
+    "parameters": [
+     {
+      "name": "openOnly",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "issue",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/IssueReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/operations/library/issues/{id}/return": {
+   "post": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "returnBook",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/operations/library/issues/{id}/renew": {
+   "post": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "renew",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v1/operations/library/books": {
+   "get": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "books",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "addBook",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BookReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/operations/hostel-allocations": {
+   "get": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "hostelAllocations",
+    "parameters": [
+     {
+      "name": "hostelId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "allocate",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BedReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/operations/hostel-allocations/{id}/vacate": {
+   "post": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "vacate",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v1/operations/cases": {
+   "get": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "cases",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "raise",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CaseReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/operations/cases/{id}": {
+   "post": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "updateCase",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CaseUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v1/operations/activities/{id}/participants": {
+   "post": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "participant",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ParticipantReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v1/learning/syllabus": {
+   "get": {
+    "tags": [
+     "learning-controller"
+    ],
+    "operationId": "syllabus",
+    "parameters": [
+     {
+      "name": "sectionId",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "subjectId",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "learning-controller"
+    ],
+    "operationId": "addTopic",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/learning/syllabus/{id}/status": {
+   "post": {
+    "tags": [
+     "learning-controller"
+    ],
+    "operationId": "topic",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/learning/submissions/{id}/evaluate": {
+   "post": {
+    "tags": [
+     "learning-controller"
+    ],
+    "operationId": "evaluate",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {}
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/learning/materials": {
+   "get": {
+    "tags": [
+     "learning-controller"
+    ],
+    "operationId": "materials",
+    "parameters": [
+     {
+      "name": "sectionId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "subjectId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "learning-controller"
+    ],
+    "operationId": "upload",
+    "parameters": [
+     {
+      "name": "sectionId",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "subjectId",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "title",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "description",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "type",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "url",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "studentIds",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "format": "uuid"
+       }
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "file": {
+          "type": "string",
+          "format": "binary"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/learning/assignments": {
+   "get": {
+    "tags": [
+     "learning-controller"
+    ],
+    "operationId": "assignments",
+    "parameters": [
+     {
+      "name": "sectionId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "learning-controller"
+    ],
+    "operationId": "create_1",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AssignmentInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/learning/assignments/{id}/submit": {
+   "post": {
+    "tags": [
+     "learning-controller"
+    ],
+    "operationId": "submit_1",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "text",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "file": {
+          "type": "string",
+          "format": "binary"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/learning/assignments/{id}/publish": {
+   "post": {
+    "tags": [
+     "learning-controller"
+    ],
+    "operationId": "publish",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/integrations/{id}/test": {
+   "post": {
+    "tags": [
+     "integration-controller"
+    ],
+    "operationId": "test",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/integrations/{id}/sync": {
+   "post": {
+    "tags": [
+     "integration-controller"
+    ],
+    "operationId": "sync",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/integrations/{id}/disconnect": {
+   "post": {
+    "tags": [
+     "integration-controller"
+    ],
+    "operationId": "disconnect",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v1/institution/departments": {
+   "post": {
+    "tags": [
+     "institution-controller"
+    ],
+    "operationId": "addDepartment",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DepartmentInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/institution/campuses": {
+   "post": {
+    "tags": [
+     "institution-controller"
+    ],
+    "operationId": "addCampus",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CampusInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/recruitment/applicants/{id}/stage": {
+   "post": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "stage",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/leave": {
+   "post": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "apply",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LeaveInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/leave/{id}/decision": {
+   "post": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "decide_1",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {}
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/leave/{id}/cancel": {
+   "post": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "cancel_1",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/geofences": {
+   "get": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "geofences",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "geofence",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/employees": {
+   "get": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "directory",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "departmentId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "create_2",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EmployeeInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/employees/{id}/shift": {
+   "post": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "shift",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/employees/{id}/salary": {
+   "post": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "salary",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/attendance/{recordId}/decision": {
+   "post": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "manualDecision",
+    "parameters": [
+     {
+      "name": "recordId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/attendance/qr": {
+   "post": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "qr",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/attendance/check-out": {
+   "post": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "checkOut",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "integer",
+         "format": "int32"
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/attendance/check-in": {
+   "post": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "checkIn",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CheckIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/finance/vendors": {
+   "post": {
+    "tags": [
+     "finance-controller"
+    ],
+    "operationId": "vendor",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VendorReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/finance/income": {
+   "get": {
+    "tags": [
+     "finance-controller"
+    ],
+    "operationId": "incomes",
+    "parameters": [
+     {
+      "name": "from",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "finance-controller"
+    ],
+    "operationId": "income",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/IncomeReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/finance/expenses": {
+   "get": {
+    "tags": [
+     "finance-controller"
+    ],
+    "operationId": "expenses",
+    "parameters": [
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "categoryId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "finance-controller"
+    ],
+    "operationId": "create_3",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExpenseInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/finance/expenses/{id}/paid": {
+   "post": {
+    "tags": [
+     "finance-controller"
+    ],
+    "operationId": "paid",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v1/finance/expenses/{id}/decision": {
+   "post": {
+    "tags": [
+     "finance-controller"
+    ],
+    "operationId": "decide_2",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Decision"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v1/finance/categories": {
+   "post": {
+    "tags": [
+     "finance-controller"
+    ],
+    "operationId": "category",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CategoryReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/finance/budgets": {
+   "get": {
+    "tags": [
+     "finance-controller"
+    ],
+    "operationId": "budgets",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "finance-controller"
+    ],
+    "operationId": "budget",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BudgetReq"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/fees/structures": {
+   "post": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "structure",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StructureInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/fees/lines/{id}/waive-fine": {
+   "post": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "waive",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/fees/late-fines/run": {
+   "post": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "runFines",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/fees/fine-policies": {
+   "post": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "finePolicy",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FinePolicyInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/fees/concessions": {
+   "get": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "concessions",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "requestConcession",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/fees/concessions/{id}/decision": {
+   "post": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "decide_3",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/fees/allocate": {
+   "post": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "allocate_1",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/exams": {
+   "get": {
+    "tags": [
+     "exam-controller"
+    ],
+    "operationId": "list_1",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "exam-controller"
+    ],
+    "operationId": "create_4",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExamInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/exams/{id}/publish": {
+   "post": {
+    "tags": [
+     "exam-controller"
+    ],
+    "operationId": "publish_1",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/exams/{id}/approve": {
+   "post": {
+    "tags": [
+     "exam-controller"
+    ],
+    "operationId": "approve_1",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/demo/reset": {
+   "post": {
+    "tags": [
+     "demo-controller"
+    ],
+    "operationId": "reset",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/communication/notices": {
+   "get": {
+    "tags": [
+     "communication-controller"
+    ],
+    "operationId": "notices",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "communication-controller"
+    ],
+    "operationId": "publish_2",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NoticeInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/communication/inbox/{id}/read": {
+   "post": {
+    "tags": [
+     "communication-controller"
+    ],
+    "operationId": "read",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/communication/dispatch-now": {
+   "post": {
+    "tags": [
+     "communication-controller"
+    ],
+    "operationId": "dispatchNow",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/communication/deliveries/{id}/retry": {
+   "post": {
+    "tags": [
+     "communication-controller"
+    ],
+    "operationId": "retry",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/automation/workflows": {
+   "get": {
+    "tags": [
+     "automation-controller"
+    ],
+    "operationId": "list_2",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "automation-controller"
+    ],
+    "operationId": "create_5",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WorkflowInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/automation/workflows/{id}/pause": {
+   "post": {
+    "tags": [
+     "automation-controller"
+    ],
+    "operationId": "pause",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "hours",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 24
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/automation/workflows/{id}/enable": {
+   "post": {
+    "tags": [
+     "automation-controller"
+    ],
+    "operationId": "enable",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/automation/workflows/{id}/disable": {
+   "post": {
+    "tags": [
+     "automation-controller"
+    ],
+    "operationId": "disable",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/automation/run-scheduled": {
+   "post": {
+    "tags": [
+     "automation-controller"
+    ],
+    "operationId": "runNow",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/refresh": {
+   "post": {
+    "tags": [
+     "auth-controller"
+    ],
+    "operationId": "refresh",
+    "parameters": [
+     {
+      "name": "cf_refresh",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "X-Requested-With",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/password": {
+   "post": {
+    "tags": [
+     "auth-controller"
+    ],
+    "operationId": "change",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChangePasswordRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/password-reset/request": {
+   "post": {
+    "tags": [
+     "auth-controller"
+    ],
+    "operationId": "resetRequest",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ResetRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/password-reset/confirm": {
+   "post": {
+    "tags": [
+     "auth-controller"
+    ],
+    "operationId": "resetConfirm",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ResetConfirm"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/mfa/verify": {
+   "post": {
+    "tags": [
+     "auth-controller"
+    ],
+    "operationId": "mfa",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MfaRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/mfa/enrol": {
+   "post": {
+    "tags": [
+     "auth-controller"
+    ],
+    "operationId": "enrol",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/mfa/confirm": {
+   "post": {
+    "tags": [
+     "auth-controller"
+    ],
+    "operationId": "confirm",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/logout": {
+   "post": {
+    "tags": [
+     "auth-controller"
+    ],
+    "operationId": "logout",
+    "parameters": [
+     {
+      "name": "cf_refresh",
+      "in": "cookie",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/login": {
+   "post": {
+    "tags": [
+     "auth-controller"
+    ],
+    "operationId": "login",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoginRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/attendance/sessions": {
+   "post": {
+    "tags": [
+     "attendance-controller"
+    ],
+    "operationId": "submit_2",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SubmitInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/attendance/records/{id}/correct": {
+   "post": {
+    "tags": [
+     "attendance-controller"
+    ],
+    "operationId": "correct",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/admissions/enquiries": {
+   "get": {
+    "tags": [
+     "admission-controller"
+    ],
+    "operationId": "list_3",
+    "parameters": [
+     {
+      "name": "stage",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "admission-controller"
+    ],
+    "operationId": "create_6",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EnquiryInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/admissions/enquiries/{id}/stage": {
+   "post": {
+    "tags": [
+     "admission-controller"
+    ],
+    "operationId": "stage_1",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/access/users": {
+   "get": {
+    "tags": [
+     "access-control-controller"
+    ],
+    "operationId": "users",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "access-control-controller"
+    ],
+    "operationId": "createUser",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewUser"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/access/users/{id}/status": {
+   "post": {
+    "tags": [
+     "access-control-controller"
+    ],
+    "operationId": "status_1",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StatusChange"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/access/users/{id}/roles": {
+   "post": {
+    "tags": [
+     "access-control-controller"
+    ],
+    "operationId": "grant",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Grant"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/access/users/{id}/reset-password": {
+   "post": {
+    "tags": [
+     "access-control-controller"
+    ],
+    "operationId": "reset_1",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/access/roles": {
+   "post": {
+    "tags": [
+     "access-control-controller"
+    ],
+    "operationId": "createRole",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewRole"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/academic/timetable": {
+   "get": {
+    "tags": [
+     "academic-controller"
+    ],
+    "operationId": "timetable",
+    "parameters": [
+     {
+      "name": "sectionId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "employeeId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "academic-controller"
+    ],
+    "operationId": "addSlot",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SlotInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/academic/teaching-assignments": {
+   "post": {
+    "tags": [
+     "academic-controller"
+    ],
+    "operationId": "assign",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string",
+         "format": "uuid"
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/academic/sections": {
+   "get": {
+    "tags": [
+     "academic-controller"
+    ],
+    "operationId": "sections",
+    "parameters": [
+     {
+      "name": "mine",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "academic-controller"
+    ],
+    "operationId": "addSection",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SectionInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/students/{id}/photo-history": {
+   "get": {
+    "tags": [
+     "student-controller"
+    ],
+    "operationId": "photoHistory",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/students/my-children": {
+   "get": {
+    "tags": [
+     "student-controller"
+    ],
+    "operationId": "children",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/reports": {
+   "get": {
+    "tags": [
+     "report-controller"
+    ],
+    "operationId": "catalogue",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/reports/{id}": {
+   "get": {
+    "tags": [
+     "report-controller"
+    ],
+    "operationId": "run",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "campusId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/reports/{id}/export": {
+   "get": {
+    "tags": [
+     "report-controller"
+    ],
+    "operationId": "export",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "csv"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "campusId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string",
+         "format": "byte"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/public/institutions/{code}/branding": {
+   "get": {
+    "tags": [
+     "institution-controller"
+    ],
+    "operationId": "branding",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/public/demo": {
+   "get": {
+    "tags": [
+     "demo-controller"
+    ],
+    "operationId": "demo",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/platform/plans": {
+   "get": {
+    "tags": [
+     "institution-controller"
+    ],
+    "operationId": "plans",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payroll/runs/{id}": {
+   "get": {
+    "tags": [
+     "payroll-controller"
+    ],
+    "operationId": "run_1",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payroll/runs/{id}/bank-export": {
+   "get": {
+    "tags": [
+     "payroll-controller"
+    ],
+    "operationId": "bank",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payroll/payslips/{id}": {
+   "get": {
+    "tags": [
+     "payroll-controller"
+    ],
+    "operationId": "payslip",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payroll/payslips/me": {
+   "get": {
+    "tags": [
+     "payroll-controller"
+    ],
+    "operationId": "mine",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payments/receipts/{id}": {
+   "get": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "receipt",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/payments/orders/{id}": {
+   "get": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "order",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/operations/transport": {
+   "get": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "transport",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/operations/hostels": {
+   "get": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "hostels",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/operations/facilities": {
+   "get": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "facilities",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/operations/activities": {
+   "get": {
+    "tags": [
+     "operations-controller"
+    ],
+    "operationId": "activities",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/learning/syllabus/progress": {
+   "get": {
+    "tags": [
+     "learning-controller"
+    ],
+    "operationId": "progress",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/learning/students/{studentId}/assignments": {
+   "get": {
+    "tags": [
+     "learning-controller"
+    ],
+    "operationId": "studentAssignments",
+    "parameters": [
+     {
+      "name": "studentId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/learning/assignments/{id}": {
+   "get": {
+    "tags": [
+     "learning-controller"
+    ],
+    "operationId": "detail",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/integrations": {
+   "get": {
+    "tags": [
+     "integration-controller"
+    ],
+    "operationId": "list_4",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/integrations/{id}/logs": {
+   "get": {
+    "tags": [
+     "integration-controller"
+    ],
+    "operationId": "logs",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/integrations/mappings/{provider}": {
+   "get": {
+    "tags": [
+     "integration-controller"
+    ],
+    "operationId": "mappings",
+    "parameters": [
+     {
+      "name": "provider",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/reference": {
+   "get": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "reference",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/recruitment": {
+   "get": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "recruitment",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/me": {
+   "get": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "me",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/leave/types": {
+   "get": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "types",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/leave/me": {
+   "get": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "myLeave",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/leave/calendar": {
+   "get": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "calendar",
+    "parameters": [
+     {
+      "name": "from",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/leave/approvals": {
+   "get": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "approvals",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/leave/all": {
+   "get": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "all",
+    "parameters": [
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/employees/{id}": {
+   "get": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "employee",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/attendance/register": {
+   "get": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "register",
+    "parameters": [
+     {
+      "name": "date",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/attendance/me": {
+   "get": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "myAttendance",
+    "parameters": [
+     {
+      "name": "month",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/hr/attendance/exceptions": {
+   "get": {
+    "tags": [
+     "hr-controller"
+    ],
+    "operationId": "exceptions",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/finance/masters": {
+   "get": {
+    "tags": [
+     "finance-controller"
+    ],
+    "operationId": "masters",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/finance/income-expenditure": {
+   "get": {
+    "tags": [
+     "finance-controller"
+    ],
+    "operationId": "ie",
+    "parameters": [
+     {
+      "name": "from",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/finance/cashbook": {
+   "get": {
+    "tags": [
+     "finance-controller"
+    ],
+    "operationId": "cashbook",
+    "parameters": [
+     {
+      "name": "from",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "mode",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/files/signed/**": {
+   "get": {
+    "tags": [
+     "file-controller"
+    ],
+    "operationId": "signed",
+    "parameters": [
+     {
+      "name": "exp",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "format": "int64"
+      }
+     },
+     {
+      "name": "sig",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/fees/summary": {
+   "get": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "summary",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/fees/students/{studentId}": {
+   "get": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "account",
+    "parameters": [
+     {
+      "name": "studentId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/fees/defaulters": {
+   "get": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "defaulters",
+    "parameters": [
+     {
+      "name": "minDaysOverdue",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 1
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/fees/configuration": {
+   "get": {
+    "tags": [
+     "fee-controller"
+    ],
+    "operationId": "configuration",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/exams/{id}": {
+   "get": {
+    "tags": [
+     "exam-controller"
+    ],
+    "operationId": "detail_1",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/exams/{id}/analysis": {
+   "get": {
+    "tags": [
+     "exam-controller"
+    ],
+    "operationId": "analysis",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/exams/students/{studentId}/results": {
+   "get": {
+    "tags": [
+     "exam-controller"
+    ],
+    "operationId": "results",
+    "parameters": [
+     {
+      "name": "studentId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/exams/my-marking": {
+   "get": {
+    "tags": [
+     "exam-controller"
+    ],
+    "operationId": "myMarking",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/exams/grading-schemes": {
+   "get": {
+    "tags": [
+     "exam-controller"
+    ],
+    "operationId": "schemes",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/dashboard/widgets": {
+   "get": {
+    "tags": [
+     "dashboard-controller"
+    ],
+    "operationId": "widgets",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/dashboard/me": {
+   "get": {
+    "tags": [
+     "dashboard-controller"
+    ],
+    "operationId": "me_1",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/dashboard/command-centre": {
+   "get": {
+    "tags": [
+     "dashboard-controller"
+    ],
+    "operationId": "data",
+    "parameters": [
+     {
+      "name": "campusId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/communication/inbox": {
+   "get": {
+    "tags": [
+     "communication-controller"
+    ],
+    "operationId": "inbox",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/communication/events": {
+   "get": {
+    "tags": [
+     "communication-controller"
+    ],
+    "operationId": "calendar_1",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/communication/deliveries": {
+   "get": {
+    "tags": [
+     "communication-controller"
+    ],
+    "operationId": "deliveries",
+    "parameters": [
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "channel",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/communication/deliveries/summary": {
+   "get": {
+    "tags": [
+     "communication-controller"
+    ],
+    "operationId": "summary_1",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/communication/channels": {
+   "get": {
+    "tags": [
+     "communication-controller"
+    ],
+    "operationId": "channels",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/communication/audience-preview": {
+   "get": {
+    "tags": [
+     "communication-controller"
+    ],
+    "operationId": "preview",
+    "parameters": [
+     {
+      "name": "audience",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "studentId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/automation/workflows/{id}/versions": {
+   "get": {
+    "tags": [
+     "automation-controller"
+    ],
+    "operationId": "versions",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/automation/triggers": {
+   "get": {
+    "tags": [
+     "automation-controller"
+    ],
+    "operationId": "triggers",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/TriggerInfo"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/automation/templates": {
+   "get": {
+    "tags": [
+     "automation-controller"
+    ],
+    "operationId": "templates",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/automation/executions": {
+   "get": {
+    "tags": [
+     "automation-controller"
+    ],
+    "operationId": "executions",
+    "parameters": [
+     {
+      "name": "workflowId",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 100
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/sessions": {
+   "get": {
+    "tags": [
+     "auth-controller"
+    ],
+    "operationId": "sessions",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/me": {
+   "get": {
+    "tags": [
+     "auth-controller"
+    ],
+    "operationId": "me_2",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/audit": {
+   "get": {
+    "tags": [
+     "audit-controller"
+    ],
+    "operationId": "list_5",
+    "parameters": [
+     {
+      "name": "entityType",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 100
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/audit/permission-changes": {
+   "get": {
+    "tags": [
+     "audit-controller"
+    ],
+    "operationId": "permissionChanges",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/audit/logins": {
+   "get": {
+    "tags": [
+     "audit-controller"
+    ],
+    "operationId": "logins",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 100
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/attendance/students/{id}": {
+   "get": {
+    "tags": [
+     "attendance-controller"
+    ],
+    "operationId": "student",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "month",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/attendance/roster": {
+   "get": {
+    "tags": [
+     "attendance-controller"
+    ],
+    "operationId": "roster",
+    "parameters": [
+     {
+      "name": "sectionId",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "date",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "periodNo",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/attendance/reports/sections": {
+   "get": {
+    "tags": [
+     "attendance-controller"
+    ],
+    "operationId": "sections_1",
+    "parameters": [
+     {
+      "name": "from",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/attendance/reports/low": {
+   "get": {
+    "tags": [
+     "attendance-controller"
+    ],
+    "operationId": "low",
+    "parameters": [
+     {
+      "name": "threshold",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number",
+       "format": "double",
+       "default": 75.0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/attendance/my-pending": {
+   "get": {
+    "tags": [
+     "attendance-controller"
+    ],
+    "operationId": "pending",
+    "parameters": [
+     {
+      "name": "date",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/status": {
+   "get": {
+    "tags": [
+     "ai-controller"
+    ],
+    "operationId": "status_2",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ai/early-warnings": {
+   "get": {
+    "tags": [
+     "ai-controller"
+    ],
+    "operationId": "earlyWarnings",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/admissions/funnel": {
+   "get": {
+    "tags": [
+     "admission-controller"
+    ],
+    "operationId": "funnel",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/access/matrix": {
+   "get": {
+    "tags": [
+     "access-control-controller"
+    ],
+    "operationId": "matrix",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/academic/structure": {
+   "get": {
+    "tags": [
+     "academic-controller"
+    ],
+    "operationId": "structure_1",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/academic/my-teaching": {
+   "get": {
+    "tags": [
+     "academic-controller"
+    ],
+    "operationId": "myTeaching",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": {}
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/sessions/{id}": {
+   "delete": {
+    "tags": [
+     "auth-controller"
+    ],
+    "operationId": "revoke",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/access/users/{id}/roles/{userRoleId}": {
+   "delete": {
+    "tags": [
+     "access-control-controller"
+    ],
+    "operationId": "revoke_1",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     {
+      "name": "userRoleId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {}
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "UpdateInput": {
+    "type": "object",
+    "properties": {
+     "firstName": {
+      "type": "string",
+      "minLength": 1
+     },
+     "lastName": {
+      "type": "string",
+      "minLength": 1
+     },
+     "email": {
+      "type": "string"
+     },
+     "phone": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     },
+     "city": {
+      "type": "string"
+     },
+     "bloodGroup": {
+      "type": "string"
+     },
+     "house": {
+      "type": "string"
+     },
+     "hosteller": {
+      "type": "boolean"
+     },
+     "usesTransport": {
+      "type": "boolean"
+     },
+     "medicalInfo": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "firstName",
+     "lastName"
+    ]
+   },
+   "ConfigInput": {
+    "type": "object",
+    "properties": {
+     "settings": {
+      "type": "object",
+      "additionalProperties": {}
+     },
+     "secretRef": {
+      "type": "string"
+     },
+     "mode": {
+      "type": "string"
+     },
+     "syncDirection": {
+      "type": "string"
+     },
+     "recordOwner": {
+      "type": "string"
+     }
+    }
+   },
+   "ProfileUpdate": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "legalName": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     },
+     "city": {
+      "type": "string"
+     },
+     "state": {
+      "type": "string"
+     },
+     "phone": {
+      "type": "string"
+     },
+     "email": {
+      "type": "string"
+     },
+     "website": {
+      "type": "string"
+     },
+     "brandColor": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "MarkInput": {
+    "type": "object",
+    "properties": {
+     "studentId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "marks": {
+      "type": "number"
+     },
+     "absent": {
+      "type": "boolean"
+     },
+     "remarks": {
+      "type": "string"
+     }
+    }
+   },
+   "MarksBody": {
+    "type": "object",
+    "properties": {
+     "sectionId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "marks": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/MarkInput"
+      }
+     },
+     "submit": {
+      "type": "boolean"
+     }
+    }
+   },
+   "WorkflowInput": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "triggerType": {
+      "type": "string"
+     },
+     "triggerConfig": {
+      "type": "object",
+      "additionalProperties": {}
+     },
+     "conditions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": {}
+      }
+     },
+     "actions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": {}
+      }
+     }
+    }
+   },
+   "ScopeChange": {
+    "type": "object",
+    "properties": {
+     "scope": {
+      "type": "string"
+     }
+    }
+   },
+   "AdmissionInput": {
+    "type": "object",
+    "properties": {
+     "firstName": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 0
+     },
+     "lastName": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 0
+     },
+     "dateOfBirth": {
+      "type": "string",
+      "format": "date"
+     },
+     "gender": {
+      "type": "string",
+      "minLength": 1
+     },
+     "email": {
+      "type": "string",
+      "format": "email"
+     },
+     "phone": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     },
+     "city": {
+      "type": "string"
+     },
+     "bloodGroup": {
+      "type": "string"
+     },
+     "house": {
+      "type": "string"
+     },
+     "previousSchool": {
+      "type": "string"
+     },
+     "medicalInfo": {
+      "type": "string"
+     },
+     "campusId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "sectionId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "hosteller": {
+      "type": "boolean"
+     },
+     "usesTransport": {
+      "type": "boolean"
+     },
+     "guardian": {
+      "$ref": "#/components/schemas/GuardianInput"
+     },
+     "guardianDataConsent": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "campusId",
+     "dateOfBirth",
+     "firstName",
+     "gender",
+     "guardian",
+     "lastName",
+     "sectionId"
+    ]
+   },
+   "GuardianInput": {
+    "type": "object",
+    "properties": {
+     "fullName": {
+      "type": "string",
+      "minLength": 1
+     },
+     "relation": {
+      "type": "string",
+      "minLength": 1
+     },
+     "email": {
+      "type": "string",
+      "format": "email"
+     },
+     "phone": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9+ -]{8,16}$"
+     },
+     "occupation": {
+      "type": "string"
+     },
+     "consentSms": {
+      "type": "boolean"
+     },
+     "consentWhatsapp": {
+      "type": "boolean"
+     },
+     "createPortalAccount": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "fullName",
+     "phone",
+     "relation"
+    ]
+   },
+   "Onboarding": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "institutionType": {
+      "type": "string"
+     },
+     "planCode": {
+      "type": "string"
+     },
+     "city": {
+      "type": "string"
+     },
+     "state": {
+      "type": "string"
+     },
+     "adminName": {
+      "type": "string"
+     },
+     "adminEmail": {
+      "type": "string"
+     },
+     "adminPassword": {
+      "type": "string"
+     },
+     "campusName": {
+      "type": "string"
+     },
+     "yearStart": {
+      "type": "string",
+      "format": "date"
+     },
+     "yearEnd": {
+      "type": "string",
+      "format": "date"
+     }
+    }
+   },
+   "OrderRequest": {
+    "type": "object",
+    "properties": {
+     "studentId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "lineIds": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "format": "uuid"
+      }
+     },
+     "method": {
+      "type": "string"
+     }
+    }
+   },
+   "VehicleLogReq": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "amount": {
+      "type": "number"
+     },
+     "odometerKm": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   },
+   "TransportReq": {
+    "type": "object",
+    "properties": {
+     "studentId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "routeId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "stopId": {
+      "type": "string",
+      "format": "uuid"
+     }
+    }
+   },
+   "StopReq": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "sequence": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "pickupTime": {
+      "type": "string",
+      "format": "time-local"
+     },
+     "dropTime": {
+      "type": "string",
+      "format": "time-local"
+     }
+    }
+   },
+   "MaintenanceReq": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "location": {
+      "type": "string"
+     },
+     "priority": {
+      "type": "string"
+     },
+     "assetId": {
+      "type": "string",
+      "format": "uuid"
+     }
+    }
+   },
+   "StatusReq": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string"
+     }
+    }
+   },
+   "IssueReq": {
+    "type": "object",
+    "properties": {
+     "bookId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "studentId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "employeeId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "days": {
+      "type": "integer",
+      "format": "int32"
+     }
+    }
+   },
+   "BookReq": {
+    "type": "object",
+    "properties": {
+     "isbn": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "author": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string"
+     },
+     "copies": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "digital": {
+      "type": "boolean"
+     }
+    }
+   },
+   "BedReq": {
+    "type": "object",
+    "properties": {
+     "roomId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "studentId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "bed": {
+      "type": "string"
+     },
+     "mealPlan": {
+      "type": "string"
+     }
+    }
+   },
+   "CaseReq": {
+    "type": "object",
+    "properties": {
+     "studentId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "category": {
+      "type": "string"
+     },
+     "subject": {
+      "type": "string"
+     },
+     "details": {
+      "type": "string"
+     }
+    }
+   },
+   "CaseUpdate": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string"
+     },
+     "assignTo": {
+      "type": "string",
+      "format": "uuid"
+     }
+    }
+   },
+   "ParticipantReq": {
+    "type": "object",
+    "properties": {
+     "studentId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "achievement": {
+      "type": "string"
+     }
+    }
+   },
+   "AssignmentInput": {
+    "type": "object",
+    "properties": {
+     "sectionId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "subjectId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "title": {
+      "type": "string"
+     },
+     "instructions": {
+      "type": "string"
+     },
+     "maxMarks": {
+      "type": "number"
+     },
+     "dueAt": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "allowLate": {
+      "type": "boolean"
+     },
+     "rubric": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": {}
+      }
+     }
+    }
+   },
+   "DepartmentInput": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "minLength": 1
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "campusId": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "required": [
+     "code",
+     "name"
+    ]
+   },
+   "CampusInput": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "minLength": 1
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "address": {
+      "type": "string"
+     },
+     "latitude": {
+      "type": "number"
+     },
+     "longitude": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "code",
+     "name"
+    ]
+   },
+   "LeaveInput": {
+    "type": "object",
+    "properties": {
+     "leaveTypeId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "fromDate": {
+      "type": "string",
+      "format": "date"
+     },
+     "toDate": {
+      "type": "string",
+      "format": "date"
+     },
+     "halfDay": {
+      "type": "boolean"
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   },
+   "EmployeeInput": {
+    "type": "object",
+    "properties": {
+     "firstName": {
+      "type": "string",
+      "minLength": 1
+     },
+     "lastName": {
+      "type": "string",
+      "minLength": 1
+     },
+     "email": {
+      "type": "string",
+      "format": "email"
+     },
+     "phone": {
+      "type": "string"
+     },
+     "dateOfBirth": {
+      "type": "string",
+      "format": "date"
+     },
+     "gender": {
+      "type": "string"
+     },
+     "staffCategory": {
+      "type": "string",
+      "minLength": 1
+     },
+     "departmentId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "designationId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "reportingManagerId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "campusId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "joiningDate": {
+      "type": "string",
+      "format": "date"
+     },
+     "employmentType": {
+      "type": "string"
+     },
+     "workLocation": {
+      "type": "string"
+     },
+     "bankAccount": {
+      "type": "string"
+     },
+     "bankIfsc": {
+      "type": "string"
+     },
+     "emergencyContactName": {
+      "type": "string"
+     },
+     "emergencyContactPhone": {
+      "type": "string"
+     },
+     "shiftId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "monthlyBasic": {
+      "type": "number"
+     },
+     "portalRoleCode": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "campusId",
+     "firstName",
+     "joiningDate",
+     "lastName",
+     "staffCategory"
+    ]
+   },
+   "CheckIn": {
+    "type": "object",
+    "properties": {
+     "method": {
+      "type": "string"
+     },
+     "latitude": {
+      "type": "number",
+      "format": "double"
+     },
+     "longitude": {
+      "type": "number",
+      "format": "double"
+     },
+     "accuracyMetres": {
+      "type": "number",
+      "format": "double"
+     },
+     "qrToken": {
+      "type": "string"
+     },
+     "remarks": {
+      "type": "string"
+     }
+    }
+   },
+   "VendorReq": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "gstin": {
+      "type": "string"
+     },
+     "phone": {
+      "type": "string"
+     },
+     "email": {
+      "type": "string"
+     },
+     "serviceType": {
+      "type": "string"
+     }
+    }
+   },
+   "IncomeReq": {
+    "type": "object",
+    "properties": {
+     "head": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "amount": {
+      "type": "number"
+     },
+     "date": {
+      "type": "string",
+      "format": "date"
+     }
+    }
+   },
+   "ExpenseInput": {
+    "type": "object",
+    "properties": {
+     "categoryId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "departmentId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "vendorId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "description": {
+      "type": "string"
+     },
+     "billNo": {
+      "type": "string"
+     },
+     "amount": {
+      "type": "number"
+     },
+     "expenseDate": {
+      "type": "string",
+      "format": "date"
+     },
+     "paymentMode": {
+      "type": "string"
+     }
+    }
+   },
+   "Decision": {
+    "type": "object",
+    "properties": {
+     "approve": {
+      "type": "boolean"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   },
+   "CategoryReq": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     }
+    }
+   },
+   "BudgetReq": {
+    "type": "object",
+    "properties": {
+     "categoryId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "departmentId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "amount": {
+      "type": "number"
+     }
+    }
+   },
+   "InstallmentInput": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "dueDate": {
+      "type": "string",
+      "format": "date"
+     },
+     "percent": {
+      "type": "number"
+     }
+    }
+   },
+   "StructureInput": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "feeCategoryId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "classGroupId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "programId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "applicability": {
+      "type": "string"
+     },
+     "amount": {
+      "type": "number"
+     },
+     "finePolicyId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "installments": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/InstallmentInput"
+      }
+     }
+    }
+   },
+   "FinePolicyInput": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     },
+     "amount": {
+      "type": "number"
+     },
+     "percent": {
+      "type": "number"
+     },
+     "graceDays": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "maxAmount": {
+      "type": "number"
+     }
+    }
+   },
+   "ExamInput": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "examType": {
+      "type": "string"
+     },
+     "classGroupId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "gradingSchemeId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "startDate": {
+      "type": "string",
+      "format": "date"
+     },
+     "endDate": {
+      "type": "string",
+      "format": "date"
+     },
+     "papers": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/PaperInput"
+      }
+     }
+    }
+   },
+   "PaperInput": {
+    "type": "object",
+    "properties": {
+     "subjectId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "examDate": {
+      "type": "string",
+      "format": "date"
+     },
+     "startTime": {
+      "type": "string",
+      "format": "time-local"
+     },
+     "durationMinutes": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "maxMarks": {
+      "type": "number"
+     },
+     "passMarks": {
+      "type": "number"
+     },
+     "component": {
+      "type": "string"
+     },
+     "room": {
+      "type": "string"
+     },
+     "invigilatorEmployeeId": {
+      "type": "string",
+      "format": "uuid"
+     }
+    }
+   },
+   "NoticeInput": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "minLength": 1
+     },
+     "body": {
+      "type": "string",
+      "minLength": 1
+     },
+     "audience": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "audience",
+     "body",
+     "title"
+    ]
+   },
+   "ChangePasswordRequest": {
+    "type": "object",
+    "properties": {
+     "currentPassword": {
+      "type": "string",
+      "minLength": 1
+     },
+     "newPassword": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "currentPassword",
+     "newPassword"
+    ]
+   },
+   "ResetRequest": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "format": "email",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "email"
+    ]
+   },
+   "ResetConfirm": {
+    "type": "object",
+    "properties": {
+     "token": {
+      "type": "string",
+      "minLength": 1
+     },
+     "newPassword": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "newPassword",
+     "token"
+    ]
+   },
+   "MfaRequest": {
+    "type": "object",
+    "properties": {
+     "challenge": {
+      "type": "string",
+      "minLength": 1
+     },
+     "code": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "challenge",
+     "code"
+    ]
+   },
+   "LoginRequest": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "format": "email",
+      "minLength": 1
+     },
+     "password": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "email",
+     "password"
+    ]
+   },
+   "Mark": {
+    "type": "object",
+    "properties": {
+     "studentId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "status": {
+      "type": "string",
+      "pattern": "PRESENT|ABSENT|LATE|EXCUSED"
+     },
+     "remark": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "studentId"
+    ]
+   },
+   "SubmitInput": {
+    "type": "object",
+    "properties": {
+     "sectionId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "subjectId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "timetableSlotId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "periodNo": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "records": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Mark"
+      },
+      "minItems": 1
+     }
+    },
+    "required": [
+     "date",
+     "records",
+     "sectionId"
+    ]
+   },
+   "EnquiryInput": {
+    "type": "object",
+    "properties": {
+     "studentName": {
+      "type": "string",
+      "minLength": 1
+     },
+     "guardianName": {
+      "type": "string"
+     },
+     "phone": {
+      "type": "string",
+      "minLength": 1
+     },
+     "email": {
+      "type": "string"
+     },
+     "programId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "campusId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "source": {
+      "type": "string"
+     },
+     "notes": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "phone",
+     "studentName"
+    ]
+   },
+   "NewUser": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "format": "email",
+      "minLength": 1
+     },
+     "fullName": {
+      "type": "string",
+      "minLength": 1
+     },
+     "phone": {
+      "type": "string"
+     },
+     "roleId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "campusId": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "required": [
+     "email",
+     "fullName",
+     "roleId"
+    ]
+   },
+   "StatusChange": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "status"
+    ]
+   },
+   "Grant": {
+    "type": "object",
+    "properties": {
+     "roleId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "campusId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "validUntil": {
+      "type": "string",
+      "format": "date-time"
+     }
+    },
+    "required": [
+     "roleId"
+    ]
+   },
+   "NewRole": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "minLength": 1
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "portal": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": {
+      "type": "string"
+     },
+     "copyFromRoleId": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "required": [
+     "code",
+     "name",
+     "portal"
+    ]
+   },
+   "SlotInput": {
+    "type": "object",
+    "properties": {
+     "sectionId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "subjectId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "employeeId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "dayOfWeek": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "periodNo": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "start": {
+      "type": "string",
+      "format": "time-local"
+     },
+     "end": {
+      "type": "string",
+      "format": "time-local"
+     },
+     "room": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "employeeId",
+     "end",
+     "sectionId",
+     "start",
+     "subjectId"
+    ]
+   },
+   "SectionInput": {
+    "type": "object",
+    "properties": {
+     "classGroupId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "campusId": {
+      "type": "string",
+      "format": "uuid"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "capacity": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "room": {
+      "type": "string"
+     },
+     "classTeacherEmployeeId": {
+      "type": "string",
+      "format": "uuid"
+     }
+    },
+    "required": [
+     "campusId",
+     "classGroupId",
+     "name"
+    ]
+   },
+   "PageResultMapStringObject": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": {}
+      }
+     },
+     "total": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "page": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "size": {
+      "type": "integer",
+      "format": "int32"
+     }
+    }
+   },
+   "TriggerInfo": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "subject": {
+      "type": "string"
+     },
+     "variables": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "audiences": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "securitySchemes": {
+   "bearer": {
+    "type": "http",
+    "scheme": "bearer",
+    "bearerFormat": "JWT"
+   }
+  }
+ }
+}

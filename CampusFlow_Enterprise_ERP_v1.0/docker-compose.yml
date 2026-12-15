@@ -1,0 +1,124 @@
+# CampusFlow local / demo stack.
+#   cp .env.example .env   (then edit secrets)
+#   docker compose up -d --build
+#   open http://localhost:3000            (Mailpit: http://localhost:8025)
+# S3 object storage via MinIO: docker compose --profile s3 up -d  (see the minio service)
+# Observability extras: docker compose --profile observability up -d
+name: campusflow
+
+x-restart: &restart
+  restart: unless-stopped
+
+services:
+  postgres:
+    <<: *restart
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?set POSTGRES_SUPERUSER_PASSWORD in .env}
+      POSTGRES_DB: postgres
+      APP_DB_NAME: ${DB_NAME:-campusflow}
+      APP_DB_USER: ${DB_USERNAME:-campusflow}
+      APP_DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    ports: ["127.0.0.1:${POSTGRES_PORT:-5432}:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ${DB_NAME:-campusflow}"]
+      interval: 5s
+      retries: 20
+
+  redis:
+    <<: *restart
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}"]
+    volumes: [redisdata:/data]
+    ports: ["127.0.0.1:${REDIS_PORT_PUBLISHED:-6379}:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 5s
+      retries: 20
+
+  # S3-compatible object storage. Optional: by default files go to the "uploads" volume (CF_STORAGE_TYPE=local).
+  # To use it: docker compose --profile s3 up -d, and set CF_STORAGE_TYPE=s3 + S3_ENDPOINT=http://minio:9000 in .env.
+  # Any S3-compatible store works (AWS S3, Cloudflare R2, Wasabi, Ceph, SeaweedFS...).
+  minio:
+    <<: *restart
+    profiles: [s3]
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:-campusflow}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-change-me-please}
+    volumes: [miniodata:/data]
+    ports: ["127.0.0.1:9001:9001"]
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      retries: 20
+
+  mailpit:
+    <<: *restart
+    image: axllent/mailpit:v1.24
+    ports: ["127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025", "127.0.0.1:${SMTP_PORT_PUBLISHED:-1025}:1025"]
+
+  backend:
+    <<: *restart
+    build: ./backend
+    image: campusflow/backend:1.0.0
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    env_file: .env
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-campusflow}
+      REDIS_HOST: redis
+      # The browser's Origin is the public frontend URL (requests reach the backend through the frontend's /api proxy).
+      CF_CORS_ORIGINS: ${CF_CORS_ORIGINS:-http://localhost:${FRONTEND_PORT:-3000}}
+      CF_REDIS_ENABLED: "true"
+      CF_STORAGE_TYPE: ${CF_STORAGE_TYPE:-local}
+      CF_STORAGE_DIR: /app/data/uploads
+      S3_ENDPOINT: ${S3_ENDPOINT:-http://minio:9000}
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://otel-collector:4318/v1/traces
+    volumes: [uploads:/app/data/uploads]
+    ports: ["127.0.0.1:${BACKEND_PORT:-8080}:8080"]
+
+  frontend:
+    <<: *restart
+    build: ./frontend
+    image: campusflow/frontend:1.0.0
+    depends_on:
+      backend: { condition: service_healthy }
+    environment:
+      BACKEND_URL: http://backend:8080
+    ports: ["${FRONTEND_PORT:-3000}:3000"]
+
+  # ---- optional observability (docker compose --profile observability up) ----
+  otel-collector:
+    profiles: [observability]
+    image: otel/opentelemetry-collector-contrib:0.127.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes: ["./infrastructure/observability/otel-collector.yaml:/etc/otelcol/config.yaml:ro"]
+
+  prometheus:
+    profiles: [observability]
+    image: prom/prometheus:v3.4.0
+    volumes: ["./infrastructure/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+
+  grafana:
+    profiles: [observability]
+    image: grafana/grafana:12.0.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-me}
+    volumes: ["./infrastructure/observability/grafana/provisioning:/etc/grafana/provisioning:ro"]
+    ports: ["127.0.0.1:3001:3000"]
+
+volumes:
+  pgdata:
+  redisdata:
+  miniodata:
+  uploads:

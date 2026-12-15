@@ -1,0 +1,15 @@
+# Production profile: no demo data, structured logs, secure cookies.
+campusflow:
+  demo:
+    enabled: false
+    seed-on-startup: false
+  security:
+    secure-cookies: true
+logging:
+  structured:
+    format:
+      console: ecs
+management:
+  tracing:
+    sampling:
+      probability: ${OTEL_SAMPLING_PROBABILITY:0.05}
